@@ -1,0 +1,95 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.contact {
+  padding-block: 88px;
+  background-color: v.$color-bg-dark;
+
+  &__container {
+    @include m.container;
+    max-width: 640px;
+  }
+
+  &__lead {
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: v.$color-text-sub;
+    text-align: center;
+  }
+}
+
+.form {
+  margin-top: 48px;
+
+  &__group {
+    margin-bottom: 28px;
+  }
+
+  &__label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: v.$color-text-on-dark;
+  }
+
+  &__required {
+    display: inline-block;
+    font-size: 10px;
+    color: v.$color-bg-dark;
+    background-color: v.$color-accent;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-left: 6px;
+    letter-spacing: 0.05em;
+    vertical-align: middle;
+  }
+
+  &__input,
+  &__textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background-color: rgba(242, 237, 230, 0.05);
+    border: 1px solid v.$color-border-dark;
+    border-radius: 3px;
+    color: v.$color-text-on-dark;
+    font-size: 15px;
+    transition: border-color v.$transition-base;
+
+    &::placeholder {
+      color: v.$color-text-sub;
+    }
+
+    &:focus {
+      border-color: v.$color-accent;
+      outline: none;
+    }
+
+    &[aria-invalid='true'] {
+      border-color: v.$color-error;
+    }
+  }
+
+  &__textarea {
+    resize: vertical;
+    min-height: 140px;
+  }
+
+  &__error {
+    min-height: 18px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: v.$color-error;
+  }
+
+  &__success {
+    margin-top: 24px;
+    padding: 16px 20px;
+    text-align: center;
+    font-size: 14px;
+    color: v.$color-success;
+    border: 1px solid rgba(127, 169, 135, 0.4);
+    border-radius: 4px;
+    background-color: rgba(127, 169, 135, 0.08);
+  }
+}

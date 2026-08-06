@@ -1,0 +1,77 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.voice {
+  padding-block: 88px;
+  background-color: v.$color-bg-dark;
+
+  &__container {
+    @include m.container;
+  }
+
+  &__swiper {
+    padding-bottom: 48px;
+  }
+}
+
+.voice-card {
+  margin: 0 4px;
+  padding: 36px 28px;
+  background-color: rgba(242, 237, 230, 0.04);
+  border: 1px solid v.$color-border-dark;
+  border-radius: 6px;
+  height: 100%;
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+
+  &__rating {
+    color: v.$color-accent;
+    letter-spacing: 0.15em;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+
+  &__text {
+    font-size: 14px;
+    line-height: 1.9;
+    color: v.$color-text-on-dark;
+    flex: 1;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid v.$color-border-dark;
+  }
+
+  &__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(201, 166, 107, 0.14);
+    color: v.$color-accent;
+    font-family: v.$font-serif;
+    font-size: 12px;
+  }
+
+  &__meta {
+    font-size: 12px;
+    color: v.$color-text-sub;
+  }
+}
+
+.voice .swiper-pagination-bullet {
+  background-color: v.$color-accent;
+  opacity: 0.35;
+}
+
+.voice .swiper-pagination-bullet-active {
+  opacity: 1;
+}

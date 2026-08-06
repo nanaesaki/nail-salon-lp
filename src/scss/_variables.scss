@@ -1,0 +1,41 @@
+// ============================================================
+// Design Tokens
+// ============================================================
+
+// Colors
+$color-bg-dark: #2a2724; // チャコールブラウン(ベース背景)
+$color-bg-light: #f2ede6; // オフホワイト(サブ背景)
+$color-accent: #c9a66b; // ゴールド(CTA・装飾線)
+$color-accent-dark: #a9895a; // ゴールド(ダーク背景上のhover用。濃すぎるとダークテキストとの重なりでボタン可読性が落ちる)
+$color-accent-deep: #7a5a33; // ゴールド(明るい背景上のテキスト・アイコン用。AA基準のコントラスト比を確保するための濃色)
+$color-text-on-dark: #f2ede6;
+$color-text-on-light: #2a2724;
+$color-text-sub: #a69a8c; // サブテキスト(ダーク背景用)
+$color-text-sub-on-light: #6e6459; // サブテキスト(ライト背景用。AA基準のコントラスト比を確保)
+$color-error: #e0685a;
+$color-success: #7fa987;
+$color-border-dark: rgba(242, 237, 230, 0.16);
+$color-border-light: rgba(42, 39, 36, 0.12);
+
+// Fonts
+$font-serif: 'Cormorant', 'Noto Serif JP', serif;
+$font-sans: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+
+// Breakpoints (mobile-first)
+$bp-sm: 375px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+// Layout
+$container-width: 1120px;
+$container-padding: 24px;
+$header-height: 72px;
+$header-height-sm: 60px;
+
+// Motion
+$transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// Z-index
+$z-header: 100;
+$z-drawer: 200;

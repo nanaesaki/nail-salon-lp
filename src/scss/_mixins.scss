@@ -1,0 +1,57 @@
+@use 'variables' as v;
+
+// メディアクエリ(mobile-first)
+@mixin mq($breakpoint) {
+  @if $breakpoint == md {
+    @media (min-width: v.$bp-md) {
+      @content;
+    }
+  } @else if $breakpoint == lg {
+    @media (min-width: v.$bp-lg) {
+      @content;
+    }
+  } @else if $breakpoint == xl {
+    @media (min-width: v.$bp-xl) {
+      @content;
+    }
+  }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: v.$container-width;
+  margin-inline: auto;
+  padding-inline: v.$container-padding;
+}
+
+// 見出し用の金の装飾ライン
+@mixin gold-divider($align: center) {
+  display: block;
+  width: 56px;
+  height: 2px;
+  background-color: v.$color-accent;
+  margin-block: 16px;
+
+  @if $align == center {
+    margin-inline: auto;
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid v.$color-accent;
+    outline-offset: 3px;
+  }
+}

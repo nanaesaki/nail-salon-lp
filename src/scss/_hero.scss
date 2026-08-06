@@ -1,0 +1,101 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-top: v.$header-height-sm;
+
+  @include m.mq(md) {
+    padding-top: v.$header-height;
+  }
+
+  &__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      rgba(20, 18, 16, 0.88) 0%,
+      rgba(20, 18, 16, 0.68) 42%,
+      rgba(20, 18, 16, 0.35) 75%
+    );
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: v.$container-width;
+    margin-inline: auto;
+    padding-inline: v.$container-padding;
+    padding-block: 60px;
+  }
+
+  &__eyebrow {
+    font-family: v.$font-serif;
+    font-size: 13px;
+    letter-spacing: 0.28em;
+    color: v.$color-accent;
+    margin-bottom: 20px;
+  }
+
+  &__title {
+    font-size: clamp(34px, 8vw, 64px);
+    color: v.$color-text-on-dark;
+    letter-spacing: 0.04em;
+  }
+
+  &__lead {
+    margin-top: 24px;
+    max-width: 480px;
+    font-size: 15px;
+    line-height: 2;
+    color: v.$color-text-on-dark;
+
+    @include m.mq(md) {
+      font-size: 16px;
+      max-width: 560px;
+    }
+  }
+
+  &__br--pc {
+    display: none;
+
+    @include m.mq(md) {
+      display: inline;
+    }
+  }
+
+  &__br--sp {
+    @include m.mq(md) {
+      display: none;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 40px;
+
+    @include m.mq(md) {
+      flex-direction: row;
+    }
+  }
+}

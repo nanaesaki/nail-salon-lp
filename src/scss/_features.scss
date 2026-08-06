@@ -1,0 +1,64 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.features {
+  padding-block: 88px;
+  background-color: v.$color-bg-dark;
+
+  &__container {
+    @include m.container;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+
+    @include m.mq(md) {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+  }
+
+  &__item {
+    text-align: center;
+    padding: 40px 24px;
+    border: 1px solid v.$color-border-dark;
+    border-radius: 4px;
+    transition: border-color v.$transition-base, transform v.$transition-base;
+
+    &:hover {
+      border-color: v.$color-accent;
+      transform: translateY(-4px);
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border: 1px solid v.$color-accent;
+    border-radius: 50%;
+    color: v.$color-accent;
+    margin-bottom: 24px;
+
+    svg {
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  &__title {
+    font-size: 19px;
+    margin-bottom: 16px;
+    color: v.$color-text-on-dark;
+  }
+
+  &__text {
+    font-size: 14px;
+    line-height: 1.9;
+    color: v.$color-text-sub;
+  }
+}

@@ -1,0 +1,154 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+// ---- Reset (最小限) ----
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// スムーズスクロールはJS側(smoothScroll.js)で制御するため、
+// CSSのscroll-behaviorは指定しない(二重適用による競合を避ける)。
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+// ---- Base ----
+body {
+  font-family: v.$font-sans;
+  background-color: v.$color-bg-dark;
+  color: v.$color-text-on-dark;
+  line-height: 1.8;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: v.$font-serif;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+// フォーカス可視化(アクセシビリティ)
+a,
+button,
+input,
+textarea {
+  @include m.focus-ring;
+}
+
+// スキップリンク
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  background-color: v.$color-accent;
+  color: v.$color-bg-dark;
+  padding: 10px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  z-index: 999;
+  transition: top v.$transition-base;
+
+  &:focus {
+    top: 8px;
+  }
+}
+
+// 共通セクション見出し
+.section-heading {
+  text-align: center;
+  margin-bottom: 48px;
+
+  &__label {
+    display: inline-block;
+    font-family: v.$font-serif;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    color: v.$color-accent;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    font-size: clamp(26px, 4vw, 36px);
+    margin-top: 8px;
+  }
+
+  &__divider {
+    width: 56px;
+    height: 2px;
+    background-color: v.$color-accent;
+    margin: 16px auto 0;
+  }
+
+  &--light &__title {
+    color: v.$color-text-on-light;
+  }
+
+  &--light &__label {
+    color: v.$color-accent-deep;
+  }
+}
